@@ -1,0 +1,65 @@
+/*
+  Formulaire de réservation nümi.
+  Les réponses sont envoyées au formulaire Google Forms de nümi (compte numi.location@gmail.com),
+  comme prévu par la note de A6 et l'EFVP (D-163). Aucun outil de statistiques, aucun témoin.
+
+  TANT QUE "action" EST VIDE, RIEN N'EST ENVOYÉ : le formulaire affiche un message d'attente.
+  Pour l'ouvrir (seulement avec l'accord du fondateur ET l'avis de confidentialité en ligne) :
+    1. Publier le formulaire Google Forms.
+    2. Copier son adresse .../formResponse dans "action".
+    3. Copier les identifiants "entry.XXXX" de chaque question dans "champs".
+*/
+const GOOGLE_FORMS = {
+  action: "", // ex. "https://docs.google.com/forms/d/e/XXXX/formResponse"
+  champs: {
+    prenom: "",   // entry.xxxxx
+    courriel: "",
+    age: "",
+    taille: "",
+    sexe: "",
+    jour: "",
+    ville: "",
+    question: ""
+  }
+};
+
+(function () {
+  const form = document.getElementById("formulaire-reservation");
+  const message = document.getElementById("message-formulaire");
+  if (!form) return;
+
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    message.textContent = "";
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    if (!GOOGLE_FORMS.action) {
+      message.textContent = "Les réservations ouvrent bientôt. Revenez dans quelques jours, ou écrivez-nous à numi.location@gmail.com.";
+      return;
+    }
+
+    const donnees = new FormData(form);
+    const envoi = new URLSearchParams();
+    for (const [nom, entree] of Object.entries(GOOGLE_FORMS.champs)) {
+      const valeur = donnees.get(nom);
+      if (entree && valeur) envoi.append(entree, valeur);
+    }
+
+    const bouton = form.querySelector("button[type=submit]");
+    bouton.disabled = true;
+    try {
+      // Google Forms ne renvoie pas de réponse lisible (mode no-cors) : on considère l'envoi réussi s'il n'y a pas d'erreur réseau.
+      await fetch(GOOGLE_FORMS.action, { method: "POST", mode: "no-cors", body: envoi });
+      form.reset();
+      message.textContent = "Merci! Votre place est réservée. On vous écrit par courriel pour confirmer les détails en janvier.";
+    } catch (err) {
+      message.textContent = "Oups, l'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous à numi.location@gmail.com.";
+    } finally {
+      bouton.disabled = false;
+    }
+  });
+})();

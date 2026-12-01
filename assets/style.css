@@ -1,0 +1,149 @@
+/* nümi — feuille de style unique. Palette de la marque (D-039, D-040). */
+:root {
+  --creme: #FDF5EC;
+  --brun: #5E3F2B;
+  --brun-moyen: #8B6449;
+  --rose: #E0A88E;
+  --blanc: #FFFFFF;
+  --texte: #3B2A1E;
+  --ligne: #EADBCB;
+  --rayon: 14px;
+  --police: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--police);
+  color: var(--texte);
+  background: var(--blanc);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--brun); }
+
+/* ---------- En-tête ---------- */
+.entete {
+  position: fixed; inset: 0 0 auto 0; z-index: 10;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 24px;
+  background: rgba(253, 245, 236, 0.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.entete .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--brun); font-weight: 600; font-size: 1.1rem; }
+.entete .marque img { width: 36px; height: 36px; border-radius: 50%; }
+.entete nav { display: flex; gap: 22px; align-items: center; }
+.entete nav a { text-decoration: none; color: var(--brun); font-size: 0.95rem; }
+.entete nav a.bouton-plein { color: var(--creme); }
+.entete nav a.lien-discret { opacity: 0.8; }
+@media (max-width: 560px) { .entete nav a.lien-discret { display: none; } }
+
+/* ---------- Boutons ---------- */
+.bouton {
+  display: inline-block; padding: 14px 32px; border-radius: 999px;
+  font: 600 1rem var(--police); text-decoration: none; cursor: pointer;
+  border: 2px solid var(--brun); transition: transform .15s, background .15s, color .15s;
+}
+.bouton:hover { transform: translateY(-1px); }
+.bouton-plein { background: var(--brun); color: var(--creme); }
+.bouton-plein:hover { background: #4c3222; }
+.bouton-contour { background: transparent; color: var(--brun); }
+.bouton-contour:hover { background: var(--brun); color: var(--creme); }
+.bouton-petit { padding: 8px 20px; font-size: 0.9rem; }
+
+/* ---------- Accueil plein écran ---------- */
+.accueil {
+  min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding: 96px 24px 48px;
+  background: var(--creme);
+}
+.accueil .logo { width: 150px; height: 150px; margin-bottom: 28px; }
+.accueil h1 { margin: 0; color: var(--brun); font-size: clamp(2.3rem, 6vw, 4.2rem); line-height: 1.1; letter-spacing: -0.02em; }
+.accueil .accroche { margin: 18px 0 6px; font-size: clamp(1.1rem, 2.4vw, 1.4rem); color: var(--brun-moyen); }
+.accueil .details { margin: 0 0 34px; font-size: 0.95rem; color: var(--brun-moyen); }
+.accueil .boutons { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.accueil .defiler { margin-top: 44px; color: var(--brun-moyen); font-size: 0.85rem; text-decoration: none; }
+
+/* ---------- Sections ---------- */
+section { padding: 96px 24px; }
+.contenu { max-width: 960px; margin: 0 auto; }
+.etroit { max-width: 680px; margin: 0 auto; }
+h2 { color: var(--brun); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.15; margin: 0 0 20px; text-align: center; letter-spacing: -0.01em; }
+.sous-titre { text-align: center; color: var(--brun-moyen); margin: 0 auto 48px; max-width: 620px; font-size: 1.1rem; }
+.fond-creme { background: var(--creme); }
+
+/* Le principe */
+.principe p { font-size: 1.15rem; text-align: center; }
+
+/* Prix */
+.prix-carte {
+  max-width: 520px; margin: 0 auto; background: var(--blanc);
+  border: 1px solid var(--ligne); border-radius: var(--rayon);
+  padding: 40px 32px; text-align: center;
+}
+.prix-carte .montant { font-size: 4rem; font-weight: 700; color: var(--brun); line-height: 1; }
+.prix-carte .montant small { font-size: 1.2rem; font-weight: 500; }
+.prix-carte .condition { color: var(--brun-moyen); margin: 10px 0 26px; }
+.prix-carte ul { list-style: none; padding: 0; margin: 0 0 24px; text-align: left; display: inline-block; }
+.prix-carte li { padding: 6px 0 6px 30px; position: relative; }
+.prix-carte li::before { content: "✓"; position: absolute; left: 0; color: var(--rose); font-weight: 700; }
+.prix-carte .rien-a-payer { font-weight: 600; color: var(--brun); margin: 0; }
+
+/* Comment ça marche */
+.etapes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+@media (max-width: 860px) { .etapes { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .etapes { grid-template-columns: 1fr; } }
+.etape { background: var(--creme); border-radius: var(--rayon); padding: 26px 22px; }
+.fond-creme .etape { background: var(--blanc); }
+.etape .numero {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--brun); color: var(--creme);
+  display: flex; align-items: center; justify-content: center; font-weight: 700; margin-bottom: 14px;
+}
+.etape h3 { margin: 0 0 8px; color: var(--brun); font-size: 1.1rem; }
+.etape p { margin: 0; font-size: 0.95rem; }
+
+/* Formulaire */
+.formulaire { background: var(--blanc); border: 1px solid var(--ligne); border-radius: var(--rayon); padding: 32px; }
+.info-collecte { font-size: 0.85rem; color: var(--brun-moyen); background: var(--creme); border-radius: 10px; padding: 14px 16px; margin: 0 0 26px; }
+.champ { margin-bottom: 20px; }
+.champ label, .champ legend { display: block; font-weight: 600; margin-bottom: 6px; color: var(--brun); }
+.champ .facultatif { font-weight: 400; color: var(--brun-moyen); font-size: 0.9rem; }
+.champ input[type=text], .champ input[type=email], .champ input[type=number], .champ select, .champ textarea {
+  width: 100%; padding: 12px 14px; font: 1rem var(--police); color: var(--texte);
+  border: 1px solid var(--ligne); border-radius: 10px; background: var(--blanc);
+}
+.champ input:focus, .champ select:focus, .champ textarea:focus { outline: 2px solid var(--rose); border-color: var(--rose); }
+.champ fieldset { border: 0; padding: 0; margin: 0; }
+.choix { display: flex; gap: 12px; flex-wrap: wrap; }
+.choix label { font-weight: 400; display: flex; align-items: center; gap: 8px; border: 1px solid var(--ligne); border-radius: 999px; padding: 8px 18px; cursor: pointer; color: var(--texte); }
+.deux-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 520px) { .deux-colonnes { grid-template-columns: 1fr; } .formulaire { padding: 22px; } }
+.formulaire .bouton { width: 100%; margin-top: 8px; }
+.message-formulaire { margin-top: 16px; text-align: center; font-weight: 600; color: var(--brun); }
+.question-lien { text-align: center; margin-top: 22px; font-size: 0.95rem; }
+
+/* FAQ */
+.faq details { border-bottom: 1px solid var(--ligne); padding: 18px 0; }
+.faq summary { cursor: pointer; font-weight: 600; color: var(--brun); font-size: 1.05rem; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--brun-moyen); }
+.faq details[open] summary::after { content: "–"; }
+.faq details p { margin: 12px 0 0; }
+
+/* Pages secondaires */
+.page-simple { padding-top: 130px; }
+.page-simple h1 { color: var(--brun); font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 0 0 24px; }
+.page-simple h2 { text-align: left; font-size: 1.3rem; margin: 32px 0 10px; }
+.avertissement { background: #FFF6D9; border: 1px solid #F0DFA6; border-radius: 10px; padding: 12px 16px; font-size: 0.9rem; }
+
+/* Pied de page */
+.pied { background: var(--brun); color: var(--creme); padding: 40px 24px; text-align: center; font-size: 0.9rem; }
+.pied a { color: var(--creme); }
+.pied .slogan { font-weight: 600; margin: 0 0 6px; }
+.pied .liens { margin-top: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
+.pied .liens a { opacity: 0.85; text-decoration: none; }
+.pied .liens a:hover { opacity: 1; text-decoration: underline; }
