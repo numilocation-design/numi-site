@@ -1,7 +1,7 @@
 /*
   Formulaire de réservation nümi.
   Les réponses sont envoyées au formulaire Google Forms de nümi (compte numi.location@gmail.com),
-  comme prévu par la note de A6 et l'EFVP (D-163). Aucun outil de statistiques, aucun témoin.
+  Aucun outil de statistiques, aucun témoin.
 
   TANT QUE "action" EST VIDE, RIEN N'EST ENVOYÉ : le formulaire affiche un message d'attente.
   Pour l'ouvrir (seulement avec l'accord du fondateur ET l'avis de confidentialité en ligne) :
