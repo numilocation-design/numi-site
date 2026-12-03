@@ -8,7 +8,7 @@
   <!-- À retirer au lancement, avec l'accord du fondateur : empêche Google d'indexer le brouillon. -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="assets/favicon.png">
-  <link rel="stylesheet" href="assets/style.css?v=2026-12-03b">
+  <link rel="stylesheet" href="assets/style.css?v=2026-12-03c">
 </head>
 <body>
 
@@ -100,33 +100,26 @@
           <!-- Texte d'information au moment de la collecte. -->
           <p class="info-collecte">On utilise ces renseignements seulement pour réserver votre place et préparer votre boîte. On vous répond par courriel. Vos réponses sont gardées dans notre compte Google, hébergé hors du Québec. Si vous ne devenez pas client, on les efface dans les 30 jours. Vous pouvez en tout temps nous demander de les voir, de les corriger ou de les effacer : <a href="mailto:numi.location@gmail.com">numi.location@gmail.com</a>. Réserver ne vous engage à rien et il n'y a rien à payer. <a href="confidentialite.html">Avis de confidentialité</a>.</p>
 
-          <div class="deux-colonnes">
-            <div class="champ">
-              <label for="prenom">Votre prénom</label>
-              <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
-            </div>
-            <div class="champ">
-              <label for="courriel">Votre courriel</label>
-              <input type="email" id="courriel" name="courriel" autocomplete="email" required>
-            </div>
+          <div class="champ">
+            <label for="prenom">Votre prénom</label>
+            <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
           </div>
 
-          <div class="deux-colonnes">
-            <div class="champ">
-              <label for="age">Âge de bébé (en mois)</label>
-              <input type="number" id="age" name="age" min="0" max="36" inputmode="numeric" required>
-            </div>
-            <div class="champ">
-              <label for="taille">Taille que bébé porte en ce moment</label>
-              <select id="taille" name="taille" required>
-                <option value="">Choisir…</option>
-                <option>0-3 mois</option>
-                <option>3-6 mois</option>
-                <option>6-12 mois</option>
-                <option>12-18 mois</option>
-                <option>18-24 mois</option>
-              </select>
-            </div>
+          <div class="champ">
+            <label for="age">Âge de bébé (en mois)</label>
+            <input type="number" id="age" name="age" min="0" max="36" inputmode="numeric" required>
+          </div>
+
+          <div class="champ">
+            <label for="taille">Taille que bébé porte en ce moment</label>
+            <select id="taille" name="taille" required>
+              <option value="">Choisir…</option>
+              <option>0-3 mois</option>
+              <option>3-6 mois</option>
+              <option>6-12 mois</option>
+              <option>12-18 mois</option>
+              <option>18-24 mois</option>
+            </select>
           </div>
 
           <div class="champ">
@@ -153,6 +146,11 @@
           <div class="champ">
             <label for="ville">Ville ou quartier</label>
             <input type="text" id="ville" name="ville" autocomplete="address-level2" required>
+          </div>
+
+          <div class="champ">
+            <label for="courriel">Votre courriel</label>
+            <input type="email" id="courriel" name="courriel" autocomplete="email" required>
           </div>
 
           <div class="champ">
@@ -196,8 +194,8 @@
     <div class="fenetre-corps"></div>
   </dialog>
 
-  <script src="assets/formulaire-etapes.js?v=2026-12-03b"></script>
-  <script src="assets/formulaire.js?v=2026-12-03b"></script>
-  <script src="assets/fenetre-reservation.js?v=2026-12-03b"></script>
+  <script src="assets/formulaire-etapes.js?v=2026-12-03c"></script>
+  <script src="assets/formulaire.js?v=2026-12-03c"></script>
+  <script src="assets/fenetre-reservation.js?v=2026-12-03c"></script>
 </body>
 </html>
