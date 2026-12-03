@@ -177,3 +177,17 @@ html.fenetre-ouverte, html.fenetre-ouverte body { overflow: hidden; }
   .fenetre-haut { padding: 14px 12px 12px 20px; }
   .fenetre-corps { padding: 12px; }
 }
+
+/* Formulaire une question à la fois (activé par formulaire-etapes.js) */
+.progression { margin: 0 0 22px; }
+.progression-texte { margin: 0 0 8px; font-size: 0.85rem; font-weight: 600; color: var(--brun-moyen); }
+.progression-barre { height: 8px; border-radius: 999px; background: var(--ligne); overflow: hidden; }
+.progression-barre span { display: block; height: 100%; width: 0; background: var(--brun); border-radius: 999px; transition: width .3s ease; }
+.en-etapes .deux-colonnes { display: block; }
+.en-etapes .champ { display: none; }
+.en-etapes .champ.question-active { display: block; animation: apparaitre .25s ease; }
+@keyframes apparaitre { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.formulaire-nav { display: flex; gap: 12px; margin-top: 8px; }
+.formulaire .formulaire-nav .bouton { flex: 1; width: auto; margin-top: 0; }
+.formulaire-nav .bouton[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { .en-etapes .champ.question-active { animation: none; } .progression-barre span { transition: none; } }
