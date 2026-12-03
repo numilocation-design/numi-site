@@ -39,7 +39,7 @@ const GOOGLE_FORMS = {
     }
 
     if (!GOOGLE_FORMS.action) {
-      message.textContent = "Les réservations ouvrent bientôt. Revenez dans quelques jours, ou écrivez-nous à numi.location@gmail.com.";
+      message.textContent = form.dataset.texteBientot || "Les réservations ouvrent bientôt. Revenez dans quelques jours, ou écrivez-nous à numi.location@gmail.com.";
       return;
     }
 
@@ -56,9 +56,9 @@ const GOOGLE_FORMS = {
       // Google Forms ne renvoie pas de réponse lisible (mode no-cors) : on considère l'envoi réussi s'il n'y a pas d'erreur réseau.
       await fetch(GOOGLE_FORMS.action, { method: "POST", mode: "no-cors", body: envoi });
       form.reset();
-      message.textContent = "Merci! Votre place est réservée. On vous écrit par courriel pour confirmer les détails en janvier.";
+      message.textContent = form.dataset.texteMerci || "Merci! Votre place est réservée. On vous écrit par courriel pour confirmer les détails en janvier.";
     } catch (err) {
-      message.textContent = "Oups, l'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous à numi.location@gmail.com.";
+      message.textContent = form.dataset.texteErreur || "Oups, l'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous à numi.location@gmail.com.";
     } finally {
       bouton.disabled = false;
     }

@@ -2,8 +2,12 @@
   Formulaire de réservation : une question à la fois, avec une barre de progression en haut.
   Chaque bloc .champ du formulaire est une question. Sans JavaScript, toutes les questions s'affichent comme avant.
   Ce fichier ne change rien à l'envoi (voir formulaire.js).
+  Textes : en français par défaut ; une page dans une autre langue les donne dans les attributs data-texte-* du formulaire.
 */
 (function () {
+  // Image de l'ourson à côté de ce script (fonctionne aussi depuis /en/).
+  const script = document.currentScript;
+  const imageOurson = script && script.src ? new URL("ourson.png", script.src).href : "assets/ourson.png";
   const form = document.getElementById("formulaire-reservation");
   if (!form) return;
 
@@ -20,7 +24,7 @@
   progression.innerHTML =
     '<div class="progression-piste">' +
       '<div class="progression-barre" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '"><span></span></div>' +
-      '<img class="progression-ourson" src="assets/ourson.png" alt="" aria-hidden="true">' +
+      '<img class="progression-ourson" src="' + imageOurson + '" alt="" aria-hidden="true">' +
     '</div>' +
     '<span class="progression-arrivee" aria-hidden="true">🏁</span>';
   form.insertBefore(progression, form.firstChild);
@@ -45,11 +49,11 @@
   const precedent = document.createElement("button");
   precedent.type = "button";
   precedent.className = "bouton bouton-contour";
-  precedent.textContent = "Précédent";
+  precedent.textContent = form.dataset.textePrecedent || "Précédent";
   const suivant = document.createElement("button");
   suivant.type = "button";
   suivant.className = "bouton bouton-plein";
-  suivant.textContent = "Suivant";
+  suivant.textContent = form.dataset.texteSuivant || "Suivant";
   envoyer.parentNode.insertBefore(nav, envoyer);
   nav.append(precedent, suivant, envoyer);
 
@@ -72,7 +76,8 @@
     suivant.hidden = derniere;
     envoyer.hidden = !derniere;
     barre.setAttribute("aria-valuenow", String(actuelle + 1));
-    barre.setAttribute("aria-valuetext", "Question " + (actuelle + 1) + " sur " + total);
+    const modele = form.dataset.texteProgression || "Question {n} sur {total}";
+    barre.setAttribute("aria-valuetext", modele.replace("{n}", actuelle + 1).replace("{total}", total));
     avancerOurson(actuelle / total);
     if (donnerFocus) {
       const premier = champsDe(questions[actuelle])[0];

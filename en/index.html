@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>nümi · Baby clothing rental, 0-24 months · Greater Montréal</title>
+  <meta name="description" content="Baby clothing rental (0-24 months) across Greater Montréal. A box of about 20 pieces in the right size, delivered to your door. When your baby moves up a size, we swap the box for free.">
+  <!-- À retirer au lancement, avec l'accord du fondateur : empêche Google d'indexer le brouillon. -->
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="alternate" hreflang="fr-CA" href="../index.html">
+  <link rel="alternate" hreflang="en-CA" href="index.html">
+  <link rel="icon" href="../assets/favicon.png">
+  <link rel="stylesheet" href="../assets/style.css?v=2026-12-03f">
+</head>
+<body>
+
+  <header class="entete">
+    <a class="marque" href="index.html"><img src="../assets/logo-numi.png" alt="">nümi</a>
+    <nav>
+      <a class="lien-discret" href="#prix">Prices</a>
+      <a class="lien-discret" href="#comment">How it works</a>
+      <a class="lien-discret" href="faq.html">FAQ</a>
+      <a class="lien-langue" href="../index.html" lang="fr" hreflang="fr" aria-label="Version française">FR</a>
+      <a class="bouton bouton-plein bouton-petit" href="#reserver" data-ouvre-fenetre>Reserve</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. Accueil -->
+    <section class="accueil">
+      <img class="logo" src="../assets/logo-numi.png" alt="nümi logo">
+      <h1>Growing up, without piling up.</h1>
+      <p class="accroche">Babies outgrow their clothes in no time. And the outgrown ones pile up.</p>
+      <p class="details">Baby clothing rental for 0 to 24 months · Greater Montréal · Launching January 2027</p>
+      <div class="boutons">
+        <a class="bouton bouton-plein" href="#reserver">Reserve my spot</a>
+        <a class="bouton bouton-contour" href="#comment">How it works</a>
+      </div>
+    </section>
+
+    <!-- Le principe -->
+    <section class="principe">
+      <div class="etroit">
+        <p>nümi rents baby clothes (0-24 months) across Greater Montréal. We deliver a box of about 20 second-hand pieces, hand-sorted, washed with fragrance-free soap and in the right size. When your baby moves up a size, we swap the box for free.</p>
+        <p>No shopping, no sorting, no bags of outgrown clothes to sell. And clothes that get worn by more than one baby. 🌱</p>
+      </div>
+    </section>
+
+    <!-- 2. Prix -->
+    <section id="prix" class="fond-creme">
+      <div class="contenu">
+        <h2>Prices</h2>
+        <div class="prix-carte">
+          <div class="montant">$19 <small>for the first month</small></div>
+          <p class="condition">then $39/month.</p>
+          <ul>
+            <li>Delivery and pickup included</li>
+            <li>No commitment: cancel anytime before your next payment</li>
+            <li>No deposit</li>
+            <li>Free size swaps</li>
+          </ul>
+          <p class="rien-a-payer">Reserving your spot costs nothing.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Comment ça marche -->
+    <section id="comment">
+      <div class="contenu">
+        <h2>How it works</h2>
+        <div class="etapes">
+          <div class="etape">
+            <div class="numero">1</div>
+            <h3>You reserve your spot.</h3>
+            <p>Tell us your baby's age and size, their sex if you like (girl, boy or neutral), and the day that works best for you.</p>
+          </div>
+          <div class="etape">
+            <div class="numero">2</div>
+            <h3>We prepare the box.</h3>
+            <p>About 20 second-hand pieces, hand-sorted, washed with fragrance-free soap and in the right size. What's inside depends on what comes in. No coats or snowsuits.</p>
+          </div>
+          <div class="etape">
+            <div class="numero">3</div>
+            <h3>We deliver it to your door.</h3>
+            <p>On the weekend, on the day you pick (Saturday or Sunday). We'll confirm your delivery window the day before. We can't promise an exact time.</p>
+          </div>
+          <div class="etape">
+            <div class="numero">4</div>
+            <h3>Baby's growing? We swap.</h3>
+            <p>About every 3 months, or sooner if your baby changes size, with 7 days' notice. We pick up the old box for free.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Réserver -->
+    <section id="reserver" class="fond-creme">
+      <div class="etroit">
+        <h2>Reserve your spot for January</h2>
+        <p class="sous-titre">Nothing to pay now. Fill out the form and we'll confirm the details in January.</p>
+
+        <form class="formulaire" id="formulaire-reservation" novalidate data-texte-suivant="Next" data-texte-precedent="Back" data-texte-progression="Question {n} of {total}" data-texte-bientot="Reservations open soon. Check back in a few days, or email us at numi.location@gmail.com." data-texte-merci="Thank you! Your spot is reserved. We'll email you in January to confirm the details." data-texte-erreur="Oops, something went wrong. Please try again, or email us at numi.location@gmail.com.">
+          <!-- Texte d'information au moment de la collecte. -->
+          <p class="info-collecte">We use this information only to reserve your spot and prepare your box. We reply by email, or by text if you give us your number. Your answers are kept in our Google account, hosted outside Quebec. If you don't become a customer, we delete them within 30 days. You can ask us at any time to see, correct or delete them: <a href="mailto:numi.location@gmail.com">numi.location@gmail.com</a>. Reserving does not commit you to anything and there is nothing to pay. <a href="confidentialite.html">Privacy notice</a>.</p>
+
+          <div class="champ">
+            <label for="prenom">Your first name</label>
+            <input type="text" id="prenom" name="prenom" autocomplete="given-name" required>
+          </div>
+
+          <div class="champ">
+            <label for="age">Baby's age (in months)</label>
+            <input type="number" id="age" name="age" min="0" max="36" inputmode="numeric" required>
+          </div>
+
+          <div class="champ">
+            <label for="taille">Size baby is wearing now</label>
+            <select id="taille" name="taille" required>
+              <option value="">Choose…</option>
+              <option value="0-3 mois">0-3 months</option>
+              <option value="3-6 mois">3-6 months</option>
+              <option value="6-12 mois">6-12 months</option>
+              <option value="12-18 mois">12-18 months</option>
+              <option value="18-24 mois">18-24 months</option>
+            </select>
+          </div>
+
+          <div class="champ">
+            <label for="sexe">Baby's sex, to choose the clothes <span class="facultatif">(optional)</span></label>
+            <select id="sexe" name="sexe">
+              <option value="">Choose…</option>
+              <option value="Fille">Girl</option>
+              <option value="Garçon">Boy</option>
+              <option value="Neutre">Neutral</option>
+              <option value="Je préfère ne pas répondre">I'd rather not say</option>
+            </select>
+          </div>
+
+          <div class="champ">
+            <fieldset>
+              <legend>Preferred delivery day</legend>
+              <div class="choix">
+                <label><input type="radio" name="jour" value="Samedi" required> Saturday</label>
+                <label><input type="radio" name="jour" value="Dimanche"> Sunday</label>
+              </div>
+            </fieldset>
+          </div>
+
+          <div class="champ">
+            <label for="ville">City or neighbourhood</label>
+            <input type="text" id="ville" name="ville" autocomplete="address-level2" required>
+          </div>
+
+          <div class="champ">
+            <label for="courriel">Your email</label>
+            <input type="email" id="courriel" name="courriel" autocomplete="email" required>
+          </div>
+
+          <div class="champ">
+            <label for="telephone">Your phone number <span class="facultatif">(optional)</span></label>
+            <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel">
+          </div>
+
+          <div class="champ">
+            <label for="question">A question? <span class="facultatif">(optional)</span></label>
+            <textarea id="question" name="question" rows="3"></textarea>
+          </div>
+
+          <!--
+            Case à cocher de consentement : en attente de la décision du fondateur (garder ou non).
+            Si elle est gardée, retirer les marques de commentaire :
+          <div class="champ">
+            <label class="choix"><input type="checkbox" name="consentement" required> J'ai lu l'avis de confidentialité et j'accepte que nümi utilise ces renseignements pour ma réservation.</label>
+          </div>
+          -->
+
+          <button type="submit" class="bouton bouton-plein">Reserve my spot</button>
+          <p class="message-formulaire" id="message-formulaire" role="status" aria-live="polite"></p>
+        </form>
+
+        <p class="question-lien">Another question? Check the <a href="faq.html">FAQ</a> or email us at <a href="mailto:numi.location@gmail.com">numi.location@gmail.com</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p class="slogan">Growing up, without piling up.</p>
+    <p>nümi · Baby clothing rental, 0-24 months · Greater Montréal · <a href="mailto:numi.location@gmail.com">numi.location@gmail.com</a></p>
+    <div class="liens">
+      <a href="faq.html">Frequently asked questions</a>
+      <a href="confidentialite.html">Privacy notice</a>
+      <a href="mentions-legales.html">Legal notice</a>
+    </div>
+  </footer>
+
+  <!-- Fenêtre pop-up de réservation (bouton « Réserver » de l'en-tête). Le formulaire y est déplacé à l'ouverture, puis remis dans la section à la fermeture. -->
+  <dialog class="fenetre" id="fenetre-reservation" aria-labelledby="fenetre-titre">
+    <div class="fenetre-haut">
+      <h2 id="fenetre-titre">Reserve your spot for January</h2>
+      <button type="button" class="fenetre-fermer" aria-label="Close">&times;</button>
+    </div>
+    <div class="fenetre-corps"></div>
+  </dialog>
+
+  <script src="../assets/formulaire-etapes.js?v=2026-12-03f"></script>
+  <script src="../assets/formulaire.js?v=2026-12-03f"></script>
+  <script src="../assets/fenetre-reservation.js?v=2026-12-03f"></script>
+</body>
+</html>
