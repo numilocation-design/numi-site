@@ -39,6 +39,8 @@
   nav.append(precedent, suivant, envoyer);
 
   form.classList.add("en-etapes");
+  // Une seule colonne en mode étapes (même si une ancienne feuille de style est en cache).
+  form.querySelectorAll(".deux-colonnes").forEach(function (d) { d.style.display = "block"; });
 
   function champsDe(q) {
     return Array.from(q.querySelectorAll("input, select, textarea"));
@@ -46,7 +48,10 @@
 
   function afficher(i, donnerFocus) {
     actuelle = Math.max(0, Math.min(total - 1, i));
-    questions.forEach(function (q, n) { q.classList.toggle("question-active", n === actuelle); });
+    questions.forEach(function (q, n) {
+      q.classList.toggle("question-active", n === actuelle);
+      q.hidden = n !== actuelle; // cache les autres questions, même sans la nouvelle feuille de style
+    });
     const derniere = actuelle === total - 1;
     precedent.hidden = actuelle === 0;
     suivant.hidden = derniere;
