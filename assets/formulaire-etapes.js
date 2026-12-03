@@ -16,13 +16,28 @@
   // Barre de progression, tout en haut du formulaire.
   const progression = document.createElement("div");
   progression.className = "progression";
+  // L'ourson du logo avance sur la barre jusqu'au drapeau d'arrivée. Pas de texte visible ; les lecteurs d'écran lisent « Question X sur 8 ».
   progression.innerHTML =
-    '<p class="progression-texte"></p>' +
-    '<div class="progression-barre" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '"><span></span></div>';
+    '<div class="progression-piste">' +
+      '<div class="progression-barre" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '"><span></span></div>' +
+      '<img class="progression-ourson" src="assets/ourson.png" alt="" aria-hidden="true">' +
+    '</div>' +
+    '<span class="progression-arrivee" aria-hidden="true">🏁</span>';
   form.insertBefore(progression, form.firstChild);
-  const texte = progression.querySelector(".progression-texte");
   const barre = progression.querySelector(".progression-barre");
   const remplissage = barre.querySelector("span");
+  const ourson = progression.querySelector(".progression-ourson");
+
+  // Place l'ourson et remplit la barre (0 = départ, 1 = arrivée).
+  function avancerOurson(part) {
+    const pct = (part * 100).toFixed(2) + "%";
+    remplissage.style.width = pct;
+    ourson.style.left = pct;
+    ourson.style.transform = "translateX(-" + pct + ")";
+    ourson.classList.remove("saute");
+    void ourson.offsetWidth; // relance la petite animation de saut
+    ourson.classList.add("saute");
+  }
 
   // Boutons Précédent / Suivant ; le bouton d'envoi apparaît à la dernière question.
   const nav = document.createElement("div");
@@ -56,10 +71,9 @@
     precedent.hidden = actuelle === 0;
     suivant.hidden = derniere;
     envoyer.hidden = !derniere;
-    texte.textContent = "Question " + (actuelle + 1) + " sur " + total;
     barre.setAttribute("aria-valuenow", String(actuelle + 1));
-    barre.setAttribute("aria-valuetext", texte.textContent);
-    remplissage.style.width = ((actuelle + 1) / total * 100) + "%";
+    barre.setAttribute("aria-valuetext", "Question " + (actuelle + 1) + " sur " + total);
+    avancerOurson(actuelle / total);
     if (donnerFocus) {
       const premier = champsDe(questions[actuelle])[0];
       if (premier) premier.focus({ preventScroll: true });
@@ -93,6 +107,11 @@
     if (e.target.type === "radio" && questions[actuelle].contains(e.target) && actuelle < total - 1) {
       setTimeout(avancer, 250);
     }
+  });
+
+  // Formulaire complet : l'ourson arrive au drapeau.
+  form.addEventListener("submit", function () {
+    if (form.checkValidity()) avancerOurson(1);
   });
 
   // Après un envoi réussi (le formulaire est vidé), on revient à la première question.
