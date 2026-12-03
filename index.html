@@ -18,7 +18,7 @@
       <a class="lien-discret" href="#prix">Prix</a>
       <a class="lien-discret" href="#comment">Comment ça marche</a>
       <a class="lien-discret" href="faq.html">FAQ</a>
-      <a class="bouton bouton-plein bouton-petit" href="#reserver">Réserver</a>
+      <a class="bouton bouton-plein bouton-petit" href="#reserver" data-ouvre-fenetre>Réserver</a>
     </nav>
   </header>
 
@@ -187,6 +187,16 @@
     </div>
   </footer>
 
+  <!-- Fenêtre pop-up de réservation (bouton « Réserver » de l'en-tête). Le formulaire y est déplacé à l'ouverture, puis remis dans la section à la fermeture. -->
+  <dialog class="fenetre" id="fenetre-reservation" aria-labelledby="fenetre-titre">
+    <div class="fenetre-haut">
+      <h2 id="fenetre-titre">Réservez votre place pour janvier</h2>
+      <button type="button" class="fenetre-fermer" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="fenetre-corps"></div>
+  </dialog>
+
   <script src="assets/formulaire.js"></script>
+  <script src="assets/fenetre-reservation.js"></script>
 </body>
 </html>
