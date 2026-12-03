@@ -199,3 +199,11 @@ html.fenetre-ouverte, html.fenetre-ouverte body { overflow: hidden; }
 .formulaire .formulaire-nav .bouton { flex: 1; width: auto; margin-top: 0; }
 .formulaire-nav .bouton[hidden] { display: none; }
 @media (prefers-reduced-motion: reduce) { .en-etapes .champ.question-active { animation: none; } .progression-barre span, .progression-ourson { transition: none; } .progression-ourson.saute { animation: none; } }
+
+/* Bouton de langue FR / EN */
+.entete nav a.lien-langue {
+  font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em;
+  border: 1.5px solid var(--brun); border-radius: 999px; padding: 4px 10px; opacity: 1;
+}
+.entete nav a.lien-langue:hover { background: var(--brun); color: var(--creme); }
+@media (max-width: 560px) { .entete nav { gap: 12px; } }
