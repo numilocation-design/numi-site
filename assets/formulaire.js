@@ -14,6 +14,7 @@ const GOOGLE_FORMS = {
   champs: {
     prenom: "",   // entry.xxxxx
     courriel: "",
+    telephone: "", // facultatif
     age: "",
     taille: "",
     sexe: "",

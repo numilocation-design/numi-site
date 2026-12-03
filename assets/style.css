@@ -112,7 +112,7 @@ h2 { color: var(--brun); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1
 .champ { margin-bottom: 20px; }
 .champ label, .champ legend { display: block; font-weight: 600; margin-bottom: 6px; color: var(--brun); }
 .champ .facultatif { font-weight: 400; color: var(--brun-moyen); font-size: 0.9rem; }
-.champ input[type=text], .champ input[type=email], .champ input[type=number], .champ select, .champ textarea {
+.champ input[type=text], .champ input[type=email], .champ input[type=tel], .champ input[type=number], .champ select, .champ textarea {
   width: 100%; padding: 12px 14px; font: 1rem var(--police); color: var(--texte);
   border: 1px solid var(--ligne); border-radius: 10px; background: var(--blanc);
 }
