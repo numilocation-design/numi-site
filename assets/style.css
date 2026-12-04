@@ -133,6 +133,8 @@ h2 { color: var(--brun); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.1
 .faq summary::after { content: "+"; font-size: 1.4rem; line-height: 1; color: var(--brun-moyen); }
 .faq details[open] summary::after { content: "–"; }
 .faq details p { margin: 12px 0 0; }
+.faq details ul { margin: 8px 0 0; padding-left: 22px; }
+.faq details li { margin: 6px 0; }
 
 /* Pages secondaires */
 .page-simple { padding-top: 130px; }
