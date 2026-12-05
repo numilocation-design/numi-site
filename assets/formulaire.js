@@ -10,17 +10,18 @@
     3. Copier les identifiants "entry.XXXX" de chaque question dans "champs".
 */
 const GOOGLE_FORMS = {
-  action: "", // ex. "https://docs.google.com/forms/d/e/XXXX/formResponse"
+  // Formulaire « nümi — Réserver ma place » (compte numi.location@gmail.com), publié le 4 déc. 2026.
+  action: "https://docs.google.com/forms/d/e/1FAIpQLSfaoixuWQKP4suPcGvD1_j8BVGtVbPgZ8nljWu1yO0OebgJGw/formResponse",
   champs: {
-    prenom: "",   // entry.xxxxx
-    courriel: "",
-    telephone: "", // facultatif
-    age: "",
-    taille: "",
-    sexe: "",
-    jour: "",
-    ville: "",
-    question: ""
+    prenom: "entry.2078265232",
+    courriel: "entry.1372240799",
+    telephone: "entry.98613356", // facultatif
+    age: "entry.1089126943",
+    taille: "entry.1406759575",
+    sexe: "entry.2120306576",
+    jour: "entry.976503761",
+    ville: "entry.803615402",
+    question: "entry.879700229"
   }
 };
 
