@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.numilocation.ca/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.numilocation.ca/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.numilocation.ca/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numilocation.ca/"/>
+  </url>
+  <url>
+    <loc>https://www.numilocation.ca/en/</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.numilocation.ca/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.numilocation.ca/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numilocation.ca/"/>
+  </url>
+  <url>
+    <loc>https://www.numilocation.ca/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.numilocation.ca/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.numilocation.ca/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numilocation.ca/faq.html"/>
+  </url>
+  <url>
+    <loc>https://www.numilocation.ca/en/faq.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.numilocation.ca/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.numilocation.ca/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numilocation.ca/faq.html"/>
+  </url>
+  <url>
+    <loc>https://www.numilocation.ca/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.numilocation.ca/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.numilocation.ca/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numilocation.ca/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://www.numilocation.ca/en/confidentialite.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.numilocation.ca/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.numilocation.ca/en/confidentialite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numilocation.ca/confidentialite.html"/>
+  </url>
+  <url>
+    <loc>https://www.numilocation.ca/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.numilocation.ca/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.numilocation.ca/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numilocation.ca/mentions-legales.html"/>
+  </url>
+  <url>
+    <loc>https://www.numilocation.ca/en/mentions-legales.html</loc>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.numilocation.ca/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.numilocation.ca/en/mentions-legales.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.numilocation.ca/mentions-legales.html"/>
+  </url>
+</urlset>
