@@ -243,3 +243,47 @@ html.fenetre-ouverte, html.fenetre-ouverte body { overflow: hidden; }
 .etape-titre { font-weight: 700; color: var(--brun); font-size: 1.15rem; margin: 0 0 14px; }
 .sous-champ { margin-bottom: 16px; }
 .champ .info-collecte { margin: 8px 0 0; }
+
+/* ---------- Photo d'accueil intégrée à la page (17 déc. 2026) ----------
+   Deux variantes, au choix du fondateur. On change seulement la classe de la section .accueil
+   et la photo :
+   - accueil--fondu : photo du portant (accueil-portant.jpg) fondue dans le crème, sans cadre.
+   - accueil--fond  : photo des cintres (accueil-cintres.jpg) en fond de tout le premier écran, sous un voile crème. */
+.accueil--fondu .accueil-photo, .accueil--fond .accueil-photo { position: relative; }
+.accueil--fondu .accueil-photo img, .accueil--fond .accueil-photo img { border-radius: 0; }
+.accueil--fondu .accueil-photo figcaption, .accueil--fond .accueil-photo figcaption { font-size: 0.7rem; opacity: 0.75; }
+
+/* Variante 1 : fondu */
+.accueil--fondu .accueil-photo { max-width: none; width: calc(100% + 40px); margin: -6px -20px -10px; }
+.accueil--fondu .accueil-photo img {
+  height: 30vh; height: 30svh; min-height: 170px; max-height: 380px; object-fit: cover; object-position: 50% 62%;
+  -webkit-mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 45%, transparent 100%);
+          mask-image: radial-gradient(ellipse 62% 58% at 50% 52%, #000 45%, transparent 100%);
+}
+.accueil--fondu .accueil-photo figcaption { position: absolute; right: 24px; bottom: 6px; margin: 0; }
+@media (min-width: 860px) {
+  .accueil--fondu .accueil-photo { width: 100%; margin: 0; }
+  .accueil--fondu .accueil-photo img {
+    height: auto; max-height: none; aspect-ratio: 3 / 4;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 50%, transparent 100%);
+  }
+  .accueil--fondu .accueil-photo figcaption { right: 12%; bottom: 8%; }
+}
+
+/* Variante 2 : photo en fond du premier écran */
+.accueil--fond { position: relative; overflow: hidden; isolation: isolate; }
+.accueil--fond .accueil-photo { position: absolute; inset: 0; z-index: -1; max-width: none; width: 100%; margin: 0; }
+.accueil--fond .accueil-photo img { width: 100%; height: 100%; min-height: 0; max-height: none; object-fit: cover; object-position: 75% 18%; }
+.accueil--fond .accueil-photo::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(253,245,236,.96) 0%, rgba(253,245,236,.88) 27%, rgba(253,245,236,.12) 42%, rgba(253,245,236,.1) 54%, rgba(253,245,236,.88) 64%, rgba(253,245,236,.97) 76%);
+}
+.accueil--fond .accueil-photo figcaption { position: absolute; right: 12px; bottom: 6px; margin: 0; z-index: 1; color: var(--brun); }
+.accueil--fond .accueil-titre { margin-bottom: 26svh; }
+@media (min-width: 860px) {
+  .accueil--fond { grid-template-columns: minmax(0, 560px) minmax(0, 420px); }
+  .accueil--fond .accueil-titre { margin-bottom: 0; }
+  .accueil--fond .accueil-photo { left: 38%; }
+  .accueil--fond .accueil-photo::after { background: linear-gradient(90deg, rgba(253,245,236,1) 0%, rgba(253,245,236,.75) 22%, rgba(253,245,236,.08) 55%, rgba(253,245,236,0) 100%); }
+}
