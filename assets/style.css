@@ -277,13 +277,22 @@ html.fenetre-ouverte, html.fenetre-ouverte body { overflow: hidden; }
 .accueil--fond .accueil-photo img { width: 100%; height: 100%; min-height: 0; max-height: none; object-fit: cover; object-position: 75% 18%; }
 .accueil--fond .accueil-photo::after {
   content: ""; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(253,245,236,.96) 0%, rgba(253,245,236,.88) 27%, rgba(253,245,236,.12) 42%, rgba(253,245,236,.1) 54%, rgba(253,245,236,.88) 64%, rgba(253,245,236,.97) 76%);
+  background: linear-gradient(180deg, rgba(253,245,236,.96) 0%, rgba(253,245,236,.88) 24%, rgba(253,245,236,.12) 34%, rgba(253,245,236,.1) 43%, rgba(253,245,236,.9) 51%, rgba(253,245,236,.97) 60%);
 }
 .accueil--fond .accueil-photo figcaption { position: absolute; right: 12px; bottom: 6px; margin: 0; z-index: 1; color: var(--brun); }
-.accueil--fond .accueil-titre { margin-bottom: 26svh; }
+.accueil--fond .accueil-titre { margin-bottom: 22svh; }
 @media (min-width: 860px) {
   .accueil--fond { grid-template-columns: minmax(0, 560px) minmax(0, 420px); }
   .accueil--fond .accueil-titre { margin-bottom: 0; }
   .accueil--fond .accueil-photo { left: 38%; }
   .accueil--fond .accueil-photo::after { background: linear-gradient(90deg, rgba(253,245,236,1) 0%, rgba(253,245,236,.75) 22%, rgba(253,245,236,.08) 55%, rgba(253,245,236,0) 100%); }
 }
+
+/* Garantie « Satisfait ou remboursé » (approuvée le 17 déc. 2026). Les conditions restent toujours à côté de la promesse. */
+.garantie-badge { margin: -4px 0 16px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.garantie-badge span { display: inline-block; background: var(--blanc); color: var(--brun); border: 1.5px solid var(--rose); border-radius: 999px; padding: 4px 14px; font-weight: 700; font-size: 0.9rem; }
+.garantie-badge small { font-size: 0.78rem; color: var(--brun-moyen); }
+.garantie { background: var(--creme); border-left: 3px solid var(--rose); border-radius: 8px; padding: 10px 14px; margin: 0 0 22px; font-size: 0.92rem; text-align: left; color: var(--texte); }
+.garantie strong { color: var(--brun); }
+.garantie-formulaire { margin: 16px 0 4px; }
+@media (min-width: 860px) { .garantie-badge { align-items: flex-start; } }
