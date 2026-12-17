@@ -22,6 +22,12 @@ const GOOGLE_FORMS = {
     jour: "entry.976503761",
     ville: "entry.803615402",
     question: "entry.879700229"
+  },
+  // Questions obligatoires dans le Google Forms mais facultatives sur le site :
+  // si le parent les laisse vides, on envoie « Non précisé » pour que Google accepte la réponse.
+  parDefaut: {
+    age: "Non précisé",
+    ville: "Non précisé"
   }
 };
 
@@ -47,7 +53,8 @@ const GOOGLE_FORMS = {
     const donnees = new FormData(form);
     const envoi = new URLSearchParams();
     for (const [nom, entree] of Object.entries(GOOGLE_FORMS.champs)) {
-      const valeur = donnees.get(nom);
+      const saisie = (donnees.get(nom) || "").toString().trim();
+      const valeur = saisie || GOOGLE_FORMS.parDefaut[nom] || "";
       if (entree && valeur) envoi.append(entree, valeur);
     }
 

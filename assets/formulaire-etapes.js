@@ -20,7 +20,7 @@
   // Barre de progression, tout en haut du formulaire.
   const progression = document.createElement("div");
   progression.className = "progression";
-  // L'ourson du logo avance sur la barre jusqu'au drapeau d'arrivée. Pas de texte visible ; les lecteurs d'écran lisent « Question X sur 8 ».
+  // L'ourson du logo avance sur la barre jusqu'au drapeau d'arrivée. Pas de texte visible ; les lecteurs d'écran lisent « Étape X sur 3 ».
   progression.innerHTML =
     '<div class="progression-piste">' +
       '<div class="progression-barre" role="progressbar" aria-valuemin="0" aria-valuemax="' + total + '"><span></span></div>' +
@@ -76,7 +76,7 @@
     suivant.hidden = derniere;
     envoyer.hidden = !derniere;
     barre.setAttribute("aria-valuenow", String(actuelle + 1));
-    const modele = form.dataset.texteProgression || "Question {n} sur {total}";
+    const modele = form.dataset.texteProgression || "Étape {n} sur {total}";
     barre.setAttribute("aria-valuetext", modele.replace("{n}", actuelle + 1).replace("{total}", total));
     avancerOurson(actuelle / total);
     if (donnerFocus) {
@@ -107,9 +107,10 @@
     if (actuelle < total - 1) { e.preventDefault(); avancer(); }
   });
 
-  // Un choix Samedi / Dimanche fait passer tout seul à la question suivante.
+  // Un choix Samedi / Dimanche fait passer tout seul à l'étape suivante, seulement si l'étape n'a pas d'autre question.
   form.addEventListener("change", function (e) {
-    if (e.target.type === "radio" && questions[actuelle].contains(e.target) && actuelle < total - 1) {
+    const seulementDesChoix = champsDe(questions[actuelle]).every(function (c) { return c.type === "radio"; });
+    if (e.target.type === "radio" && seulementDesChoix && questions[actuelle].contains(e.target) && actuelle < total - 1) {
       setTimeout(avancer, 250);
     }
   });
