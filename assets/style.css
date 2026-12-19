@@ -200,6 +200,7 @@ html.fenetre-ouverte, html.fenetre-ouverte body { overflow: hidden; }
 .formulaire-nav { display: flex; gap: 12px; margin-top: 8px; }
 .formulaire .formulaire-nav .bouton { flex: 1; width: auto; margin-top: 0; }
 .formulaire-nav .bouton[hidden] { display: none; }
+@media (max-width: 520px) { .formulaire-nav { flex-direction: column-reverse; } .formulaire .formulaire-nav .bouton { width: 100%; flex: none; } } /* mobile : « Réserver ma place » en premier, pleine largeur (19 déc.) */
 @media (prefers-reduced-motion: reduce) { .en-etapes .champ.question-active { animation: none; } .progression-barre span, .progression-ourson { transition: none; } .progression-ourson.saute { animation: none; } }
 
 /* Bouton de langue FR / EN */

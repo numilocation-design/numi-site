@@ -10,7 +10,7 @@
   <title>nümi · Baby clothing rental, 0-24 months · Greater Montréal</title>
   <meta name="description" content="Baby clothing rental (0-24 months) across Greater Montréal. A box of about 20 pieces in the right size, delivered to your door. When your baby moves up a size, we swap the box for free.">
   <link rel="icon" href="../assets/favicon.png">
-  <link rel="stylesheet" href="../assets/style.css?v=2026-12-17d">
+  <link rel="stylesheet" href="../assets/style.css?v=2026-12-19a">
 </head>
 <body>
 
@@ -126,37 +126,6 @@
                 <option value="18-24 mois">18-24 months</option>
               </select>
             </div>
-            <div class="sous-champ">
-              <label for="age">Baby's age (in months) <span class="facultatif">(optional)</span></label>
-              <input type="number" id="age" name="age" min="0" max="36" inputmode="numeric">
-            </div>
-            <div class="sous-champ">
-              <label for="sexe">Baby's sex, to choose the clothes <span class="facultatif">(optional)</span></label>
-              <select id="sexe" name="sexe">
-                <option value="">Choose…</option>
-                <option value="Fille">Girl</option>
-                <option value="Garçon">Boy</option>
-                <option value="Neutre">Neutral</option>
-                <option value="Je préfère ne pas répondre">I'd rather not say</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="champ">
-            <p class="etape-titre">Delivery</p>
-            <div class="sous-champ">
-              <fieldset>
-                <legend>Preferred delivery day</legend>
-                <div class="choix">
-                  <label><input type="radio" name="jour" value="Samedi" required> Saturday</label>
-                  <label><input type="radio" name="jour" value="Dimanche"> Sunday</label>
-                </div>
-              </fieldset>
-            </div>
-            <div class="sous-champ">
-              <label for="ville">City or neighbourhood <span class="facultatif">(optional)</span></label>
-              <input type="text" id="ville" name="ville" autocomplete="address-level2">
-            </div>
           </div>
 
           <div class="champ">
@@ -170,15 +139,11 @@
               <input type="email" id="courriel" name="courriel" autocomplete="email" required>
             </div>
             <div class="sous-champ">
-              <label for="telephone">Your phone number <span class="facultatif">(optional)</span></label>
-              <input type="tel" id="telephone" name="telephone" autocomplete="tel" inputmode="tel">
+              <label for="ville">City or neighbourhood <span class="facultatif">(optional)</span></label>
+              <input type="text" id="ville" name="ville" autocomplete="address-level2">
             </div>
-            <div class="sous-champ">
-              <label for="question">A question? <span class="facultatif">(optional)</span></label>
-              <textarea id="question" name="question" rows="3"></textarea>
-            </div>
-            <!-- Texte d'information au moment de la collecte (texte inchangé, affiché avec les coordonnées). -->
-            <p class="info-collecte">We use this information only to reserve your spot and prepare your box. We reply by email, or by text if you give us your number. Your answers are kept in our Google account, hosted outside Quebec. If you don't become a customer, we delete them within 30 days. You can ask us at any time to see, correct or delete them: <a href="mailto:numi.location@gmail.com">numi.location@gmail.com</a>. Reserving does not commit you to anything and there is nothing to pay. <a href="confidentialite.html">Privacy notice</a>.</p>
+            <!-- Texte d'information au moment de la collecte. Validé par A6 le 19 déc. 2026 : phrase sur le texto retirée (téléphone plus demandé). -->
+            <p class="info-collecte">We use this information only to reserve your spot and prepare your box. We reply by email. Your answers are kept in our Google account, hosted outside Quebec. If you don't become a customer, we delete them within 30 days. You can ask us at any time to see, correct or delete them: <a href="mailto:numi.location@gmail.com">numi.location@gmail.com</a>. Reserving does not commit you to anything and there is nothing to pay. <a href="confidentialite.html">Privacy notice</a>.</p>
           </div>
 
           <!--
@@ -219,8 +184,8 @@
     <div class="fenetre-corps"></div>
   </dialog>
 
-  <script src="../assets/formulaire-etapes.js?v=2026-12-17d"></script>
-  <script src="../assets/formulaire.js?v=2026-12-17d"></script>
-  <script src="../assets/fenetre-reservation.js?v=2026-12-17d"></script>
+  <script src="../assets/formulaire-etapes.js?v=2026-12-19a"></script>
+  <script src="../assets/formulaire.js?v=2026-12-19a"></script>
+  <script src="../assets/fenetre-reservation.js?v=2026-12-19a"></script>
 </body>
 </html>
