@@ -43,7 +43,7 @@ const GOOGLE_FORMS = {
     }
 
     if (!GOOGLE_FORMS.action) {
-      message.textContent = form.dataset.texteBientot || "Les réservations ouvrent bientôt. Revenez dans quelques jours, ou écrivez-nous à numi.location@gmail.com.";
+      message.textContent = form.dataset.texteBientot || "Le formulaire est indisponible pour le moment. Écrivez-nous à numi.location@gmail.com.";
       return;
     }
 
