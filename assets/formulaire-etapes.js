@@ -79,6 +79,7 @@
     const modele = form.dataset.texteProgression || "Étape {n} sur {total}";
     barre.setAttribute("aria-valuetext", modele.replace("{n}", actuelle + 1).replace("{total}", total));
     avancerOurson(actuelle / total);
+    if (actuelle === 1 && window.numiCompter) window.numiCompter("formulaire-etape-2"); // statistiques : nom d'événement seulement
     if (donnerFocus) {
       const premier = champsDe(questions[actuelle])[0];
       if (premier) premier.focus({ preventScroll: true });
