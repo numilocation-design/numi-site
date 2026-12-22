@@ -341,3 +341,16 @@ html.fenetre-ouverte, html.fenetre-ouverte body { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) { .fond-video video { display: none; } }
 /* Téléphone : pas de flou sous l'en-tête, trop lourd à recalculer au-dessus d'une vidéo */
 @media (max-width: 859px) { .entete { background: rgba(253, 245, 236, 0.95); -webkit-backdrop-filter: none; backdrop-filter: none; } }
+
+/* ---------- Bouton de réservation juste sous le prix (22 déc. 2026) ---------- */
+.accueil .garantie-badge { margin: 18px 0 0; }
+.prix-carte .condition { margin-bottom: 18px; }
+.prix-carte .bouton { margin-bottom: 26px; }
+/* Téléphone : prix, « Réserver », garantie, puis « Comment ça marche » */
+@media (max-width: 859px) {
+  .accueil-suite { display: flex; flex-direction: column; align-items: center; }
+  .accueil .boutons { display: contents; }
+  .accueil .bouton-contour { order: 1; margin-top: 16px; }
+  .accueil .details { order: 2; }
+}
+@media (max-width: 520px) { .prix-carte .bouton { width: 100%; padding-left: 8px; padding-right: 8px; } }
