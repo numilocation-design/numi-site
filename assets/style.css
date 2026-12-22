@@ -297,3 +297,23 @@ html.fenetre-ouverte, html.fenetre-ouverte body { overflow: hidden; }
 .garantie strong { color: var(--brun); }
 .garantie-formulaire { margin: 16px 0 4px; }
 @media (min-width: 860px) { .garantie-badge { align-items: flex-start; } }
+
+/* ---------- Photos dans la page (22 déc. 2026) ----------
+   Photos libres de droits : la mention « Photo à titre d'illustration » reste toujours sous l'image. */
+.photo { margin: 0; }
+.photo img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: var(--rayon); }
+.photo figcaption { font-size: 0.75rem; color: var(--brun-moyen); margin-top: 6px; text-align: right; }
+.photo--portrait { max-width: 360px; margin: 32px auto 0; }
+.photo--portrait img { aspect-ratio: 4 / 5; }
+.photo--prix { max-width: 520px; margin: 24px auto 0; }
+.photo--bande { margin-bottom: 24px; }
+.photo--bande img { aspect-ratio: 16 / 9; }
+@media (min-width: 860px) {
+  .texte-photo { display: grid; grid-template-columns: minmax(0, 1fr) 340px; column-gap: 56px; align-items: center; }
+  .texte-photo h2, .texte-photo p { text-align: left; }
+  .photo--portrait { margin: 0; }
+  .prix-photo { display: grid; grid-template-columns: minmax(0, 520px) minmax(0, 1fr); column-gap: 32px; align-items: stretch; }
+  .photo--prix { max-width: none; margin: 0; display: flex; flex-direction: column; }
+  .photo--prix img { flex: 1; min-height: 0; }
+  .photo--bande img { aspect-ratio: 5 / 2; }
+}
