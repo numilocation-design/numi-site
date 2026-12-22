@@ -297,3 +297,42 @@ html.fenetre-ouverte, html.fenetre-ouverte body { overflow: hidden; }
 .garantie strong { color: var(--brun); }
 .garantie-formulaire { margin: 16px 0 4px; }
 @media (min-width: 860px) { .garantie-badge { align-items: flex-start; } }
+
+/* ---------- Portant et mains intégrés à la page (22 déc. 2026) ----------
+   Images libres de droits : la mention « à titre d'illustration » reste toujours visible dans la section. */
+.mention-photo { margin: 0; font-size: 0.75rem; color: var(--brun); text-align: right; }
+
+/* « Un service du Grand Montréal » : le portant en fond, le texte par-dessus sous un voile crème */
+.principe--fond { position: relative; isolation: isolate; overflow: hidden; background: var(--creme); padding: 64vw 24px 20px; }
+.principe-photo { position: absolute; inset: 0 0 auto 0; z-index: -2; width: 100%; height: 125vw; object-fit: cover; }
+.principe--fond::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(180deg, var(--creme) 0, rgba(253,245,236,0) 16vw, rgba(253,245,236,0) 40vw, rgba(253,245,236,.9) 66vw, var(--creme) 100vw);
+}
+.principe--fond .mention-photo { font-size: 0.75rem; text-align: right; margin-top: 28px; }
+@media (min-width: 860px) {
+  .principe--fond { padding: 130px 24px 20px; }
+  .principe--fond .etroit { max-width: 1080px; padding-left: 50%; min-height: 330px; }
+  .principe--fond h2, .principe--fond .etroit p { text-align: left; }
+  .principe-photo { inset: 0 auto 0 0; width: 62%; height: 100%; object-position: 50% 42%; }
+  .principe--fond::before { background: linear-gradient(90deg, rgba(253,245,236,0) 0%, rgba(253,245,236,0) 26%, rgba(253,245,236,.88) 47%, var(--creme) 61%); }
+}
+
+/* « Comment ça marche » : la vidéo reste en place pendant que les étapes glissent par-dessus */
+.etapes-video { position: relative; isolation: isolate; padding: 0 24px 20px; background: var(--creme); }
+.fond-video { position: sticky; top: 0; z-index: -1; height: 72vh; height: 72svh; margin: 0 -24px; overflow: hidden; background: url(mains-plient.jpg) 24% 50% / cover; }
+.fond-video video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 24% 50%; }
+.fond-video::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, var(--creme) 0, rgba(253,245,236,.86) 150px, rgba(253,245,236,0) 270px, rgba(253,245,236,0) 74%, var(--creme) 100%); }
+.etapes-video .contenu { margin-top: -72vh; margin-top: -72svh; padding-top: 96px; }
+.etapes-video h2 { margin-bottom: 42vh; margin-bottom: 42svh; }
+.etapes-video .etape { background: rgba(255,255,255,.95); box-shadow: 0 10px 30px rgba(59,42,30,.12); }
+.etapes-video .mention-photo { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 24px; }
+.video-pause { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--brun); color: var(--creme); cursor: pointer; padding: 0; }
+.video-pause svg { display: block; margin: auto; }
+@media (min-width: 860px) {
+  .fond-video { height: 100vh; height: 100svh; background-position: 50% 40%; }
+  .fond-video video { object-position: 50% 40%; }
+  .etapes-video .contenu { margin-top: -100vh; margin-top: -100svh; }
+  .etapes-video h2 { margin-bottom: 56vh; margin-bottom: 56svh; }
+}
+@media (prefers-reduced-motion: reduce) { .fond-video video { display: none; } }
