@@ -61,6 +61,7 @@ const GOOGLE_FORMS = {
       // Google Forms ne renvoie pas de réponse lisible (mode no-cors) : on considère l'envoi réussi s'il n'y a pas d'erreur réseau.
       await fetch(GOOGLE_FORMS.action, { method: "POST", mode: "no-cors", body: envoi });
       form.reset();
+      if (window.numiCompter) window.numiCompter("formulaire-envoye"); // statistiques : nom d'événement seulement
       message.textContent = form.dataset.texteMerci || "Merci! Votre place est réservée. On vous écrit par courriel pour confirmer les détails en janvier.";
     } catch (err) {
       message.textContent = form.dataset.texteErreur || "Oups, l'envoi n'a pas fonctionné. Réessayez, ou écrivez-nous à numi.location@gmail.com.";

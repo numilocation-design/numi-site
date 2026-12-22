@@ -20,6 +20,7 @@
     fenetre.showModal();
     document.documentElement.classList.add("fenetre-ouverte");
     corps.scrollTop = 0;
+    if (window.numiCompter) window.numiCompter("formulaire-ouvert"); // statistiques : nom d'événement seulement
   }
 
   document.querySelectorAll("[data-ouvre-fenetre]").forEach(function (lien) {
